@@ -1,0 +1,6 @@
+{
+  "name": "SkillSwap",
+  "description": "A pure frontend student peer-to-peer skill exchange showcase featuring skill discovery, course cards, peer matching, learning streaks, progress tracking, and a simulated credit wallet.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

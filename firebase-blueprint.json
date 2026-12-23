@@ -1,0 +1,458 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated student profile, skill preferences, streak progress, and simulated credit wallet balance.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 180
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "program": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "teachingSkills": {
+          "type": "array",
+          "description": "Bounded list of up to 6 skill categories the student teaches."
+        },
+        "learningGoals": {
+          "type": "array",
+          "description": "Bounded list of up to 6 skill categories the student wants to learn."
+        },
+        "walletBalance": {
+          "type": "number",
+          "description": "Simulated swap credit balance between 0 and 100000."
+        },
+        "xp": {
+          "type": "number",
+          "description": "Simulated learning XP between 0 and 1000000."
+        },
+        "streakCompletedDays": {
+          "type": "array",
+          "description": "Bounded list of up to 7 completed weekday labels."
+        },
+        "streakXpMap": {
+          "type": "object",
+          "description": "Optional per-day XP earned record."
+        },
+        "currentDayIndex": {
+          "type": "number",
+          "description": "Integer index 0..6 representing Mon..Sun."
+        },
+        "checkedInToday": {
+          "type": "boolean"
+        },
+        "savedCourseIds": {
+          "type": "array",
+          "description": "Bounded list of up to 50 bookmarked course IDs."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "program",
+        "teachingSkills",
+        "learningGoals",
+        "walletBalance",
+        "xp",
+        "streakCompletedDays",
+        "currentDayIndex",
+        "checkedInToday",
+        "savedCourseIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PeerCourse": {
+      "title": "PeerCourse",
+      "description": "Publicly discoverable student-led peer skill workshop offering without private contact PII.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Java", "UI/UX", "Photography", "Python", "Media Editing", "3D Design"]
+        },
+        "seekingSkill": {
+          "type": "string",
+          "enum": ["Java", "UI/UX", "Photography", "Python", "Media Editing", "3D Design"]
+        },
+        "peerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "peerDepartment": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "peerYear": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "level": {
+          "type": "string",
+          "enum": ["Beginner", "Intermediate", "Applied"]
+        },
+        "format": {
+          "type": "string",
+          "enum": ["In-Person Studio", "Campus Library", "Live Screen Share"]
+        },
+        "sessionCount": {
+          "type": "number"
+        },
+        "totalMinutes": {
+          "type": "number"
+        },
+        "credits": {
+          "type": "number"
+        },
+        "rating": {
+          "type": "number"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1000
+        },
+        "outcome": {
+          "type": "string",
+          "maxLength": 320
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "plateVariant": {
+          "type": "string",
+          "enum": ["timeline", "structures", "grid", "automation"]
+        },
+        "modules": {
+          "type": "array",
+          "description": "Bounded syllabus modules list (1 to 12 items)."
+        },
+        "isSeed": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "category",
+        "seekingSkill",
+        "peerName",
+        "peerDepartment",
+        "peerYear",
+        "level",
+        "format",
+        "sessionCount",
+        "totalMinutes",
+        "credits",
+        "rating",
+        "description",
+        "outcome",
+        "modules",
+        "createdAt"
+      ]
+    },
+    "Enrollment": {
+      "title": "Enrollment",
+      "description": "User's active enrollment and module completion state for a course.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "courseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "courseTitle": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["credits", "swap"]
+        },
+        "completedModuleIds": {
+          "type": "array",
+          "description": "Bounded list of up to 12 completed module IDs."
+        },
+        "enrolledAt": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "courseId",
+        "courseTitle",
+        "mode",
+        "completedModuleIds",
+        "enrolledAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WalletTransaction": {
+      "title": "WalletTransaction",
+      "description": "Immutable simulated wallet ledger record owned by a student.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Earned", "Spent", "Bonus"]
+        },
+        "amount": {
+          "type": "number"
+        },
+        "balanceAfter": {
+          "type": "number"
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "label", "category", "amount", "balanceAfter", "date", "createdAt"]
+    },
+    "SwapRequest": {
+      "title": "SwapRequest",
+      "description": "Student's submitted skill swap proposal.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "courseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "peerName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "courseTitle": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "offeredSkill": {
+          "type": "string",
+          "enum": ["Java", "UI/UX", "Photography", "Python", "Media Editing", "3D Design"]
+        },
+        "requestedSkill": {
+          "type": "string",
+          "enum": ["Java", "UI/UX", "Photography", "Python", "Media Editing", "3D Design"]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Accepted"]
+        },
+        "createdAtDate": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "courseId",
+        "peerName",
+        "courseTitle",
+        "offeredSkill",
+        "requestedSkill",
+        "message",
+        "status",
+        "createdAtDate",
+        "createdAt"
+      ]
+    },
+    "AiInsight": {
+      "title": "AiInsight",
+      "description": "Saved Gemini AI study coach response or match recommendation owned by a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["match", "coach"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "prompt": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "kind", "title", "prompt", "content", "createdAt"]
+    },
+    "StudySession": {
+      "title": "StudySession",
+      "description": "Recorded student study session tracking duration, skill focus, and date for study analytics.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "skill": {
+          "type": "string",
+          "enum": ["Java", "UI/UX", "Photography", "Python", "Media Editing", "3D Design"]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "durationMinutes": {
+          "type": "number"
+        },
+        "dayLabel": {
+          "type": "string",
+          "enum": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "skill", "label", "durationMinutes", "dayLabel", "date", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile document storing private email, skills, wallet balance, XP, and streak state."
+    },
+    "/users/{userId}/enrollments/{courseId}": {
+      "schema": { "$ref": "#/entities/Enrollment" },
+      "description": "Owner-only course enrollment and module completion tracking."
+    },
+    "/users/{userId}/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/WalletTransaction" },
+      "description": "Owner-only immutable wallet ledger entries."
+    },
+    "/users/{userId}/swapRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/SwapRequest" },
+      "description": "Owner-only peer skill swap proposals."
+    },
+    "/users/{userId}/aiInsights/{insightId}": {
+      "schema": { "$ref": "#/entities/AiInsight" },
+      "description": "Owner-only saved Gemini AI match analyses and study plans."
+    },
+    "/users/{userId}/studySessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/StudySession" },
+      "description": "Owner-only recorded study sessions used for weekly and per-skill study time analytics."
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/PeerCourse" },
+      "description": "Shared catalog of peer-taught student workshops without private contact PII."
+    }
+  }
+}
